@@ -66,24 +66,13 @@ Nenhum texto é digitado à mão, para não sair versículo errado na arte.
 
 ## Publicar no GitHub Pages
 
-1. Suba `index.html` e a pasta `assets/` **inteira** (logotipos, fonte,
-   `jspdf.umd.min.js`, ícone e `manifest.webmanifest`) para o repositório.
-   Sem a pasta `assets/`, a página abre, mas o PDF avisa que não carregou
-   o gerador e a imagem sai sem logotipo/fonte da igreja.
-2. Em **Settings → Pages**, publique a partir da branch principal, pasta raiz.
-   Todos os caminhos são relativos, então funciona também em subpasta
-   (`usuario.github.io/repositorio/`), inclusive o manifest
-   (`assets/manifest.webmanifest`, com `start_url`/`scope` relativos a ele).
-3. Para o preview ao compartilhar o link (WhatsApp/redes), troque o
-   `og:image` no topo do `index.html` pela URL absoluta do ícone publicado
-   (ex.: `https://usuario.github.io/repositorio/assets/icon-512.png`) —
-   caminho relativo não vira preview.
-4. A fonte (Noto Sans) e o jsPDF vão em `assets/`, então a página não
-   depende de CDN nem de Google Fonts: depois do primeiro carregamento, o
-   visual se mantém mesmo com internet instável. Para uso totalmente
-   offline, salve a página com a pasta `assets/` junto. Não há service
-   worker: “instalar” pelo navegador cria atalho, mas sem cache offline
-   garantido.
+O workflow `.github/workflows/pages.yml` publica automaticamente o conteúdo
+do repositório no GitHub Pages quando há um push para `main` (ou ao ser
+executado manualmente em **Actions**). Para ativá-lo, abra **Settings →
+Pages** e selecione **GitHub Actions** como origem de publicação. O gerador
+está em
+`https://comunicacaomc.github.io/Ferramentas-IASD/escala/`; a página na raiz
+redireciona para ele.
 
 ## Estrutura do código
 
