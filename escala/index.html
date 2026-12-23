@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Monte a escala mensal da Sonoplastia no modelo da igreja: rodízio justo, exceções por dia, cultos especiais, texto bíblico e download em PDF, PNG e JPG.">
+<meta name="description" content="Monte a escala mensal da Sonoplastia no modelo da igreja: rodízio justo, exceções por dia, cultos especiais, texto bíblico, lembretes no Google Agenda e download em PDF, PNG e JPG.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#003366">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10161d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gerador de Escalas — Sonoplastia">
-<meta property="og:description" content="Escala mensal da Sonoplastia no modelo da igreja, com rodízio, exceções, cultos especiais e download em PDF, PNG e JPG.">
+<meta property="og:description" content="Escala mensal da Sonoplastia no modelo da igreja, com rodízio, exceções, cultos especiais, lembretes no Google Agenda e download em PDF, PNG e JPG.">
 <!-- og:image relativo: ao publicar no GitHub Pages, troque pela URL absoluta
      do icone (ex.: https://usuario.github.io/repo/assets/icon-512.png),
      pois WhatsApp/redes nao resolvem caminho relativo no preview. -->
@@ -377,6 +377,45 @@ body.doc-fullscreen .mini-editor{bottom:calc(12px + max(env(safe-area-inset-bott
 .counts{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .counts h3{font-size:14px;margin:0 0 9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .counts .chips{margin-top:0}
+
+/* ---------- lembretes no Google Agenda ----------
+   Cada pessoa tem os seus dias: tocar numa data abre o Google
+   Agenda ja preenchido (e so salvar), e o botao de copiar monta
+   a mensagem pronta para mandar os links no WhatsApp da pessoa. */
+.agenda-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px;margin:14px 0 0;box-shadow:0 2px 10px rgba(0,51,102,.05);scroll-margin-top:132px;scroll-margin-bottom:340px}
+body.doc-fullscreen .agenda-panel{display:none}
+.agenda-panel h2{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:10px;color:var(--blue)}
+@media (prefers-color-scheme:dark){.agenda-panel h2{color:#9fc3e8}}
+.agenda-panel h2 svg{flex:0 0 auto}
+.agenda-panel .agenda-hint{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55}
+.agenda-panel .agenda-hint strong{color:var(--ink)}
+.agenda-people{display:flex;flex-direction:column;gap:9px}
+.agenda-person{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--field);overflow:hidden}
+.agenda-person>summary{
+  min-height:56px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding:10px 14px;cursor:pointer;font-weight:800;font-size:16px;list-style:none;
+}
+.agenda-person>summary::-webkit-details-marker{display:none}
+.agenda-person>summary::after{content:'›';margin-left:auto;font-size:24px;line-height:1;color:var(--muted);transition:transform .18s}
+.agenda-person[open]>summary::after{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.agenda-person>summary::after{transition:none}}
+.agenda-person .agenda-count{background:var(--gold-soft);color:#7a5200;border-radius:999px;font-size:12px;font-weight:800;padding:2px 10px;white-space:nowrap}
+.agenda-person .agenda-none{color:var(--muted);font-weight:600;font-size:13.5px}
+.agenda-body{padding:2px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.agenda-day{
+  display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;
+  border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);
+  color:var(--ink);text-decoration:none;font-weight:700;
+}
+.agenda-day:hover{border-color:var(--gold);background:var(--gold-soft);color:#3d2a00}
+.agenda-day .agenda-when{flex:1;min-width:0;line-height:1.35}
+.agenda-day .agenda-when small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.agenda-day:hover .agenda-when small{color:#7a5200}
+.agenda-day .agenda-add{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:800;font-size:14px;white-space:nowrap}
+@media (prefers-color-scheme:dark){.agenda-day .agenda-add{color:#9fc3e8}}
+.agenda-day:hover .agenda-add{color:#3d2a00}
+.agenda-copy{width:100%;min-height:54px}
+.agenda-empty{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0}
 
 /* ---------- Barra de download ---------- */
 /* z acima dos botoes Ampliar/Tela cheia (45): o menu do Canva abre
@@ -792,7 +831,7 @@ body.doc-fullscreen[data-edit-view=doc][data-editor=collapsed] .toast:not(.at-to
   @page{size:A4 portrait;margin:9mm}
   @page escala-horizontal{size:A4 landscape;margin:9mm}
   body{padding:0;background:#fff}
-  .topband,.intro,.stepper,.controls,.dock,.form-dock,.toast,.modal-back,.canva-tutorial-back,.preview-toolbar,.options-panel,.drag-tray,.warn,.save-status,.edit-list,.col-size-bar,.density-warn,.mini-editor,.block-handle,.block-corner,.snap-guide{display:none!important}
+  .topband,.intro,.stepper,.controls,.dock,.form-dock,.toast,.modal-back,.canva-tutorial-back,.preview-toolbar,.options-panel,.drag-tray,.warn,.save-status,.edit-list,.col-size-bar,.density-warn,.mini-editor,.block-handle,.block-corner,.snap-guide,.agenda-panel{display:none!important}
   .doc-block.selected{outline:none}
   .wrap{padding:0;max-width:none}
   .preview-col{display:block!important;max-width:none}
@@ -1175,6 +1214,14 @@ body.doc-fullscreen[data-edit-view=doc][data-editor=collapsed] .toast:not(.at-to
         </button>
       </div>
       <div class="col-size-bar" id="col-size-bar" hidden aria-label="Tamanho de cada balão da escala"></div>
+      <section class="agenda-panel" id="agenda-panel" aria-labelledby="agenda-title">
+        <h2 id="agenda-title" tabindex="-1">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+          Lembrete no Google Agenda
+        </h2>
+        <p class="agenda-hint">Toque no nome da pessoa e depois numa data: o <strong>Google Agenda abre já preenchido</strong> com o dia, o horário e a igreja — é só salvar. Para mandar para a pessoa, use <strong>Copiar mensagem p/ WhatsApp</strong>: ela recebe os links dos dias dela e adiciona na agenda dela com um toque em cada um.</p>
+        <div class="agenda-people" id="agenda-people"></div>
+      </section>
     </div>
   </div>
 </div>
@@ -1186,8 +1233,8 @@ body.doc-fullscreen[data-edit-view=doc][data-editor=collapsed] .toast:not(.at-to
   </button>
 </div>
 
-<div class="dock" id="dock" role="group" aria-label="Baixar ou editar a escala">
-  <div class="dock-label"><strong>Baixar escala</strong><span>ou editar no Canva</span></div>
+<div class="dock" id="dock" role="group" aria-label="Baixar a escala, editar no Canva ou gerar lembretes no Google Agenda">
+  <div class="dock-label"><strong>Baixar escala</strong><span>Canva ou Google Agenda</span></div>
   <button type="button" class="primary" data-export="pdf">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
     PDF
@@ -1238,6 +1285,10 @@ body.doc-fullscreen[data-edit-view=doc][data-editor=collapsed] .toast:not(.at-to
       </button>
     </div>
   </div>
+  <button type="button" id="agenda-btn" aria-label="Lembretes no Google Agenda por pessoa" title="Lembretes no Google Agenda">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+    Agenda
+  </button>
 </div>
 
 <!-- Mini tutorial do Canva: aparece so na primeira vez que a pessoa
@@ -1452,7 +1503,7 @@ body.doc-fullscreen[data-edit-view=doc][data-editor=collapsed] .toast:not(.at-to
    4. Calendario e rodizio (computeRows/fillAssignments)
    5. Previa editavel (renderDoc = mesmos dados do arquivo)
    6. Exportacao PDF/PNG/JPG (BRAND_TOKENS -> layoutExport -> desenho)
-   7. Compartilhar/WhatsApp/Canva e inicio.
+   7. Compartilhar/WhatsApp/Google Agenda/Canva e inicio.
    Tokens visuais: CSS :root espelhado em BRAND_TOKENS/EXPORT_COLORS. */
 var $ = function(id){ return document.getElementById(id); };
 var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -3185,7 +3236,7 @@ function refillPreservingManual(){
 }
 function refresh(force){
   var rows=fillAssignments(!!force);
-  renderDoc(rows); renderEditList(rows); renderColSizeBar(rows); renderPeople(rows); renderWarn(rows);
+  renderDoc(rows); renderEditList(rows); renderColSizeBar(rows); renderPeople(rows); renderWarn(rows); renderAgenda(rows);
   syncEditView();
   return rows;
 }
@@ -4295,6 +4346,164 @@ function copyWhatsApp(confirmed){
 $('copy-text').addEventListener('click',function(){ copyWhatsApp(false); });
 Array.prototype.forEach.call(document.querySelectorAll('.action-copy'),function(b){
   b.addEventListener('click',function(){ copyWhatsApp(false); });
+});
+/* ---------- lembretes no Google Agenda ----------
+   Um link por culto da pessoa, no formato oficial de evento
+   pre-preenchido do Google Agenda (action=TEMPLATE): quem toca
+   cai na tela de novo evento ja com titulo, data, horario, local
+   e detalhes, e so confirma em Salvar. O fuso vai junto (ctz),
+   entao o horario do culto nao muda se a pessoa abrir de outro
+   lugar. Para a equipe, o caminho e copiar a mensagem pronta de
+   cada pessoa e mandar no WhatsApp dela com os links dos dias. */
+var agendaOpen={}; /* pessoa -> true, para o painel nao fechar a cada ajuste */
+function agendaEntries(rows){
+  var byPerson={}, order=[];
+  function ensure(person){
+    if(!byPerson[person]){ byPerson[person]=[]; order.push(person); }
+    return byPerson[person];
+  }
+  state.people.forEach(ensure);
+  rows.forEach(function(row){
+    var split=isSplitDay(row.key);
+    functionsForDay(row.key).forEach(function(f,fi){
+      var v=state.assignments[cellKey(row.key,fi)]||'';
+      if(!v||isOff(v)) return;
+      ensure(v).push({row:row,func:(f||'').trim(),split:split});
+    });
+  });
+  return {order:order,byPerson:byPerson};
+}
+function agendaTimeZone(){
+  try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo'; }
+  catch(e){ return 'America/Sao_Paulo'; }
+}
+function agendaStamp(d){
+  return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())
+    +'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+}
+function agendaLocation(){
+  /* o padrao ficticio nao vai para a agenda de ninguem: sem nome/
+     endereco reais cadastrados, o local fica so a igreja */
+  var name=churchName(); if(name==='Vale Exemplo') name='';
+  var addr=churchAddress(); if(addr==='Rua Exemplo, 123 – Centro') addr='';
+  return 'Igreja Adventista do Sétimo Dia'+(name?' — '+name:'')+(addr?', '+addr:'');
+}
+function googleAgendaUrl(person,entry){
+  var row=entry.row;
+  var ministry=(state.ministry||'').trim()||'Ministério';
+  var time=validTime(row.time)?row.time:'19:30';
+  var start=new Date(row.date.getFullYear(),row.date.getMonth(),row.date.getDate(),
+    parseInt(time.slice(0,2),10),parseInt(time.slice(3,5),10),0);
+  var end=new Date(start.getTime()+90*60000); /* culto de 1h30; a pessoa ajusta ao salvar, se quiser */
+  var func=entry.split&&entry.func&&entry.func!=='Responsável'?entry.func:'';
+  var title='Escala de '+ministry+(func?' · '+func:'')+' — '+person;
+  var details=['Você está na escala de '+ministry+'.',
+    'Culto: '+CULTO_LABEL[row.culto]+', '+row.date.getDate()+' de '
+      +MESES[row.date.getMonth()]+' de '+row.date.getFullYear()
+      +' às '+fmtTime(time)+'.'];
+  if(row.special) details.push(row.special+'.');
+  if(func) details.push('Função: '+func+'.');
+  if(state.obs.trim()) details.push('','Observação: '+state.obs.trim());
+  if(state.responsible.trim()) details.push('','Escala elaborada por '+state.responsible.trim()+'.');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    +'&text='+encodeURIComponent(title)
+    +'&dates='+agendaStamp(start)+'/'+agendaStamp(end)
+    +'&details='+encodeURIComponent(details.join('\n'))
+    +'&location='+encodeURIComponent(agendaLocation())
+    +'&ctz='+encodeURIComponent(agendaTimeZone());
+}
+function agendaWhen(entry){
+  var row=entry.row;
+  return CULTO_SHORT[row.culto]+' '+pad(row.date.getDate())+'/'+pad(row.date.getMonth()+1)
+    +' · '+fmtTime(validTime(row.time)?row.time:'19:30');
+}
+function agendaSub(entry){
+  var parts=[];
+  if(entry.split&&entry.func) parts.push(entry.func);
+  if(entry.row.special) parts.push(entry.row.special);
+  if(!parts.length) parts.push((state.ministry||'').trim()||'Ministério');
+  return parts.join(' · ');
+}
+function buildAgendaMessage(person,entries){
+  var ministry=(state.ministry||'').trim()||'Ministério';
+  var lines=['Olá, '+person+'! Você está na escala de *'+ministry+'* — '+periodLabel()+'.',
+    '',
+    'Toque em cada link para adicionar o lembrete no seu Google Agenda (abre já preenchido, é só salvar):'];
+  entries.forEach(function(entry){
+    lines.push('');
+    lines.push('*'+agendaWhen(entry)+' — '+agendaSub(entry)+'*');
+    lines.push(googleAgendaUrl(person,entry));
+  });
+  lines.push('');
+  lines.push(agendaLocation());
+  if(state.responsible.trim())
+    lines.push('Escala elaborada por '+state.responsible.trim()+'.');
+  return lines.join('\n');
+}
+function copyAgendaMessage(person,entries){
+  var text=buildAgendaMessage(person,entries);
+  function done(ok){
+    toast(ok?'Mensagem de '+person+' copiada — é só colar no WhatsApp.'
+      :'Não consegui copiar automaticamente neste navegador. Toque nas datas para abrir o Google Agenda daqui mesmo.');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(
+      function(){ done(true); },
+      function(){ done(fallbackCopy(text)); });
+  }else{ done(fallbackCopy(text)); }
+}
+function renderAgenda(rows){
+  var box=$('agenda-people'); if(!box) return;
+  box.innerHTML='';
+  var data=agendaEntries(rows);
+  if(!data.order.length){
+    box.appendChild(el('p','agenda-empty',
+      'Cadastre a equipe no formulário e monte a escala: os dias de cada pessoa aparecem aqui, prontos para virar lembrete no Google Agenda.'));
+    return;
+  }
+  data.order.forEach(function(person){
+    var entries=data.byPerson[person];
+    var det=el('details','agenda-person');
+    if(agendaOpen[person]) det.open=true;
+    det.addEventListener('toggle',function(){ agendaOpen[person]=det.open; });
+    var sum=el('summary','');
+    sum.appendChild(el('span','agenda-name'+nameSizeClass(person,18),person));
+    sum.appendChild(el('span','agenda-count',
+      entries.length+(entries.length===1?' culto':' cultos')));
+    if(!entries.length)
+      sum.appendChild(el('span','agenda-none','sem cultos neste período'));
+    det.appendChild(sum);
+    if(entries.length){
+      var body=el('div','agenda-body');
+      entries.forEach(function(entry){
+        var a=el('a','agenda-day');
+        a.href=googleAgendaUrl(person,entry);
+        a.target='_blank'; a.rel='noopener noreferrer';
+        a.setAttribute('aria-label','Adicionar ao Google Agenda: '+person+', '
+          +agendaWhen(entry)+', '+agendaSub(entry)+' (abre em nova guia)');
+        var when=el('span','agenda-when');
+        when.appendChild(document.createTextNode(agendaWhen(entry)));
+        when.appendChild(el('small','',agendaSub(entry)));
+        a.appendChild(when);
+        a.appendChild(el('span','agenda-add','+ Adicionar'));
+        body.appendChild(a);
+      });
+      var copy=el('button','btn secondary agenda-copy','Copiar mensagem p/ WhatsApp');
+      copy.type='button';
+      copy.setAttribute('aria-label','Copiar mensagem de WhatsApp para '+person+' com os links do Google Agenda');
+      copy.addEventListener('click',function(){ copyAgendaMessage(person,entries); });
+      body.appendChild(copy);
+      det.appendChild(body);
+    }
+    box.appendChild(det);
+  });
+}
+$('agenda-btn').addEventListener('click',function(){
+  var panel=$('agenda-panel'); if(!panel) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  var title=$('agenda-title');
+  if(title) setTimeout(function(){ title.focus({preventScroll:true}); },reduce?60:450);
 });
 function fallbackCopy(text){
   var ta=document.createElement('textarea');
@@ -5894,8 +6103,7 @@ function startExport(kind,rows){
   },function(err){
     setExportBusy(false);
     if(err&&/^jspdf/.test(err.message||'')){
-      toast('Não consegui carregar o gerador de PDF (assets/jspdf.umd.min.js). '
-        +'Confira se a pasta assets/ foi publicada junto do index.html e tente de novo — '
+      toast('Não consegui carregar o gerador de PDF embutido. Tente de novo — '
         +'o PNG e o JPG continuam funcionando.');
     }else{
       toast('Algo deu errado ao gerar o '+kind.toUpperCase()+'. Tente de novo.');
